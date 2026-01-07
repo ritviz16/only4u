@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>For You 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Quicksand',sans-serif;}
+body{background:#0b0218;overflow:hidden;color:white;}
+
+#bgVideo{
+ position:fixed;top:0;left:0;width:100%;height:100%;
+ object-fit:cover;filter:blur(10px) brightness(0.4);
+ z-index:-4;display:none;
+}
+
+.overlay{
+ position:fixed;width:100%;height:100%;
+ background:
+  radial-gradient(circle at top, rgba(255,105,180,.35), transparent 60%),
+  linear-gradient(to bottom, rgba(10,0,30,.85), rgba(0,0,0,.95));
+ z-index:-3;display:none;
+}
+
+.center{
+ position:absolute;top:50%;left:50%;
+ transform:translate(-50%,-50%);text-align:center;
+}
+
+.center img{
+ width:180px;
+ border-radius:20px;
+ margin-bottom:15px;
+ box-shadow:0 0 30px rgba(255,105,180,.6);
+}
+
+input{
+ padding:14px;border-radius:25px;border:none;width:220px;font-size:16px;
+}
+button{
+ margin-top:15px;padding:12px 30px;border-radius:25px;
+ border:none;background:#ff69b4;color:white;font-size:16px;
+}
+
+.slide{
+ display:none;padding:25px;max-width:95%;margin:auto;
+ font-size:17px;line-height:1.8;text-align:center;
+ animation:fadeIn 3s ease;
+}
+@keyframes fadeIn{
+ from{opacity:0;transform:translateY(25px);}
+ to{opacity:1;transform:translateY(0);}
+}
+
+.fade-out{animation:fadeOut 4s forwards;}
+@keyframes fadeOut{to{opacity:0;}}
+
+#photoReveal{
+ display:none;position:absolute;top:50%;left:50%;
+ transform:translate(-50%,-50%);text-align:center;
+ animation:fadeIn 3s ease;
+}
+#photoReveal img{
+ width:260px;max-width:85vw;border-radius:20px;
+ box-shadow:0 0 40px rgba(255,105,180,.6);
+}
+
+#finalVideo{
+ display:none;position:fixed;top:0;left:0;
+ width:100%;height:100%;background:black;
+ object-fit:contain;z-index:10;
+}
+
+.heart{
+ position:absolute;color:#ff8fcf;font-size:18px;
+ animation:float 7s linear infinite;
+}
+@keyframes float{
+ from{transform:translateY(100vh);opacity:1;}
+ to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<video id="bgVideo" loop muted>
+ <source src="bg.mp4" type="video/mp4">
+</video>
+
+<audio id="bgMusic">
+ <source src="bg.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay"></div>
+
+<!-- LOCK SCREEN -->
+<div class="center" id="login">
+ <img src="lock.jpg" alt="🤍">
+ <h2>💗 Enter Password 💗</h2><br>
+ <input type="password" id="pass" placeholder="Password"><br>
+ <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- SLIDES -->
+<div id="slides">
+
+<div class="slide">
+Hyy bachaa 🤍<br><br>
+Mujhe pata hai humari baatein shuru hue abhi zyada waqt nahi hua,
+lekin sach bataun… aapse baat karke jo sukoon milta hai na,
+woh lafzon mein samjhaana mushkil hai.<br><br>
+Raat ko jab hum baat karte hain,
+tab lagta hai jaise din bhar ka saara stress kahin kho sa jaata ho
+aur bas ek pyara sa peace reh jaata hai ✨
+</div>
+
+<div class="slide">
+Aapse baat karna meri aadat sa ban gaya hai.
+Aapki awaaz, aapki baatein, aapka care karna—
+sab kuch itna pyaara hai ki dil apne aap muskura deta hai 💕<br><br>
+Haan, mujhe pata hai main thoda zyada bol raha hoon
+aur shayad thoda flirting bhi lag raha ho,
+par kya karoon… jab saamne aap jaisi ho
+toh dil khud hi bolne lagta hai 🥺❤️<br><br>
+Sach mein, you’re a diamond 💎
+</div>
+
+<div class="slide">
+Aapki mummy ne sirf ek beti nahi,
+ek shehzadi ko janam diya hai.
+Aur jo bhi aapka humsafar banega na,
+woh duniya ka sabse lucky insaan hoga 😌🤍<br><br>
+Bas meri ek chhoti si request hai betu
+please apna khayal rakha karo 🫶<br><br>
+Isliye please take care, bachaa…
+aap bohot special ho mere liye 🌸<br><br>
+Aur haan, dil ne kaha
+aapke liye kuch likh doon ✨❤️
+</div>
+
+</div>
+
+<!-- PHOTO -->
+<div id="photoReveal">
+ <img src="photo.jpg">
+ <p style="margin-top:15px;">🤍 Always special 🤍</p>
+</div>
+
+<!-- FINAL VIDEO (NO CONTROLS) -->
+<video id="finalVideo" playsinline>
+ <source src="final.mp4" type="video/mp4">
+</video>
+
+<script>
+let i=0;
+const slides=document.querySelectorAll(".slide");
+
+function unlock(){
+ if(pass.value==="IND4"){
+  login.style.display="none";
+  bgVideo.style.display="block";
+  document.querySelector(".overlay").style.display="block";
+  bgMusic.play(); bgVideo.play();
+  showSlide();
+  setTimeout(showPhoto,60000);
+ } else alert("Wrong password 💔");
+}
+
+function showSlide(){
+ slides.forEach(s=>s.style.display="none");
+ slides[i].style.display="block";
+ i++; if(i<slides.length) setTimeout(showSlide,16000);
+}
+
+function showPhoto(){
+ document.getElementById("slides").classList.add("fade-out");
+ bgMusic.pause();
+ setTimeout(()=>{
+  slides.style.display="none";
+  photoReveal.style.display="block";
+ },4000);
+ setTimeout(showFinal,9000);
+}
+
+function showFinal(){
+ photoReveal.style.display="none";
+ bgVideo.pause();
+ finalVideo.style.display="block";
+ finalVideo.play(); // auto play with its own audio
+}
+
+setInterval(()=>{
+ const h=document.createElement("div");
+ h.className="heart"; h.innerHTML="❤";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=Math.random()*18+14+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},600);
+</script>
+
+</body>
+</html>
